@@ -24,6 +24,7 @@
 #include <dirent.h>
 #include <string.h>
 #include <stdlib.h>
+#include <limits.h>
 
 #include "SDL.h"
 

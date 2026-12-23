@@ -100,7 +100,7 @@ extern void set_team(int plr, int team);
 extern int same_team(int plr1, int plr2);
 
 /* Input */
-extern void player_keyhandler (SDL_KeyboardEvent * event, Uint8 type);
+extern void player_keyhandler (SDL_KeyboardEvent * event, Uint32 type);
 extern void player_joybuttonhandler (SDL_JoyButtonEvent * button);
 extern void player_joyaxishandler (SDL_JoyAxisEvent * axis);
 

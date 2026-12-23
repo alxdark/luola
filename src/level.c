@@ -90,9 +90,13 @@ static int touch_wall (int x, int y)
     int x1, y1;
     int solid;
     for (x1 = x - 3; x1 < x + 4; x1++) {
+        if (x1 < 0)
+            continue;
         if (x1 >= lev_level.width)
             return 0;
         for (y1 = y - 3; y1 < y + 4; y1++) {
+            if (y1 < 0)
+                continue;
             if (y1 >= lev_level.height)
                 return 0;
             solid = lev_level.solid[x1][y1];
@@ -354,12 +358,8 @@ int hit_solid_line (int startx, int starty, int endx, int endy, int *newx,
                      int *newy)
 {
     int dx, dy, ax, ay, sx, sy, x, y, d;
-    if (startx<0 || endx < 0 || startx >= lev_level.width || endx >= lev_level.width) {
-        *newx = endx<0?0:endx>=lev_level.width?lev_level.width-1:endx;
-        *newy = endy<0?0:endy>=lev_level.height?lev_level.height-1:endy;
-        return TER_INDESTRUCT;
-    }
-    if (startx<0 || endy < 0 || startx >= lev_level.width || endy >= lev_level.height) {
+    if (startx<0 || endx < 0 || startx >= lev_level.width || endx >= lev_level.width
+        || starty<0 || endy < 0 || starty >= lev_level.height || endy >= lev_level.height) {
         *newx = endx<0?0:endx>=lev_level.width?lev_level.width-1:endx;
         *newy = endy<0?0:endy>=lev_level.height?lev_level.height-1:endy;
         return TER_INDESTRUCT;
@@ -743,7 +743,7 @@ void animate_level (void)
             solid = lev_level.solid[list->fx->x][list->fx->y];
             if (list->fx->value > 0)
                 list->fx->value--;
-            if (list->fx->icicle
+            if (list->fx->icicle && list->fx->y + 1 < lev_level.height
                 && lev_level.solid[list->fx->x][list->fx->y + 1] ==
                 TER_FREE) {
                 list->fx->y++;

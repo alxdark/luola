@@ -57,7 +57,11 @@ void init_startup_options (void) {
     luola_options.sounds = 0;
 #endif
     luola_options.audio_rate = MIX_DEFAULT_FREQUENCY;
+#ifdef __EMSCRIPTEN__
+    luola_options.audio_chunks = 1024;
+#else
     luola_options.audio_chunks = 256;
+#endif
     luola_options.sfont = 0;
     luola_options.mbg_anim = 1;
     luola_options.videomode = VID_640;

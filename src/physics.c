@@ -134,7 +134,7 @@ void animate_object(struct Physics *object,int lists,struct dllist *objects[]) {
         newx = object->x;
         newy = object->y;
         ix = Round(newx);
-        iy = Round(newx);
+        iy = Round(newy);
         object->hitground = TER_INDESTRUCT;
         object->hitvel = object->vel;
         object->vel.x = 0.0;
@@ -189,7 +189,7 @@ void animate_object(struct Physics *object,int lists,struct dllist *objects[]) {
                     newx = object->x;
                     newy = object->y;
                     ix = Round(newx);
-                    iy = Round(newx);
+                    iy = Round(newy);
                 }
                 object->vel.x = 0;
                 object->vel.y = 0;
