@@ -105,6 +105,7 @@ void set_team(int plr, int team) {
 /* Check if two players are on the same team */
 int same_team(int plr1, int plr2) {
     if((plr1<0||plr1>3) && (plr2<0||plr2>3)) return 1;
+    if(plr1<0||plr1>3||plr2<0||plr2>3) return 0;
     return player_teams[plr1] == player_teams[plr2];
 }
 
@@ -529,7 +530,7 @@ void player_key_update (int plr) {
 }
 
 /* Keyboard handling */
-void player_keyhandler (SDL_KeyboardEvent * event, Uint8 type)
+void player_keyhandler (SDL_KeyboardEvent * event, Uint32 type)
 {
     int p, b;
     SDLKey key = event->keysym.sym;

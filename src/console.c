@@ -516,7 +516,7 @@ void error_screen(const char *title, const char *exitmsg, const char *message[])
 
 /* Translate joystick button press to keypress */
 void joystick_button (SDL_JoyButtonEvent * btn) {
-    SDL_Event event;
+    SDL_Event event = {0};
     event.key.state = btn->state;
     event.key.keysym.mod = 0;
     event.key.type =
@@ -530,7 +530,7 @@ void joystick_button (SDL_JoyButtonEvent * btn) {
 
 /* Translate joystick motion to keypress */
 void joystick_motion (SDL_JoyAxisEvent * axis, int plrmode) {
-    SDL_Event event;
+    SDL_Event event = {0};
     int p, plr = -1;
     if (axis->axis > 1)
         return;                 /* Only the first two axises are handled */
@@ -539,7 +539,7 @@ void joystick_motion (SDL_JoyAxisEvent * axis, int plrmode) {
         event.key.type = SDL_KEYDOWN;
     } else {
         event.key.state = SDL_RELEASED;
-        event.key.state = SDL_KEYUP;
+        event.key.type = SDL_KEYUP;
     }
     for (p = 0; p < 4; p++)
         if (game_settings.controller[p].number - 1 == axis->which) {

@@ -151,6 +151,8 @@ static inline int is_walkable(int x,int y) {
 
 
 static inline int is_explosive(int x,int y) {
+    if (x < 0 || x>=lev_level.width || y<0 || y>=lev_level.height)
+        return 0;
     return lev_level.solid[x][y] == TER_EXPLOSIVE || lev_level.solid[x][y]==TER_EXPLOSIVE2;
 }
 

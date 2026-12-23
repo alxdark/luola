@@ -28,6 +28,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <errno.h>
+#include <limits.h>
 
 #include "SDL.h"
 #include "SDL_image.h"
@@ -326,6 +327,7 @@ SDL_Surface *load_image_ldat (LDAT * datafile, int allownull,
 /* Take a screenshot and save it in the home directory */
 void screenshot (void)
 {
+#ifndef __EMSCRIPTEN__ /* Would only fill up the browser storage */
     const char *filename;
     char tmp[64];
     sprintf (tmp, "luola_%d.bmp", SDL_GetTicks ());
@@ -334,4 +336,5 @@ void screenshot (void)
         fprintf (stderr,"Error saving screenshot to %s: %s\n", filename,
                 SDL_GetError());
     }
+#endif
 }

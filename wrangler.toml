@@ -1,0 +1,5 @@
+# Cloudflare Pages project. web/dist/ is assembled by: make -C web site
+# Preview the result locally with: npx wrangler pages dev
+name = "luola"
+pages_build_output_dir = "web/dist"
+compatibility_date = "2026-12-01"

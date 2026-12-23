@@ -87,6 +87,12 @@ void init_game (LDAT *miscfile)
     game_settings.controller[3].keys[4] = SDLK_KP1;
     game_settings.controller[3].keys[5] = SDLK_KP2;
 
+#ifdef __EMSCRIPTEN__
+    /* Browsers close the tab on Ctrl+W, so Ctrl is not a default key */
+    game_settings.controller[0].keys[5] = SDLK_SPACE;
+    game_settings.controller[1].keys[5] = SDLK_SLASH;
+#endif
+
     for (p = 0; p < 4; p++) {
         game_settings.controller[p].number = 0;
         game_settings.controller[p].device = NULL;
@@ -119,7 +125,11 @@ void init_game (LDAT *miscfile)
     game_settings.criticals = 0;
     game_settings.bigscreens = 1;
 
+#ifdef __EMSCRIPTEN__
+    game_settings.sounds = 1;
+#else
     game_settings.sounds = 0;
+#endif
     game_settings.music = 0;
     game_settings.playlist = PLS_ORDERED;
     game_settings.sound_vol = 128;
@@ -254,7 +264,7 @@ void game_statistics (void)
         sprintf (summary, "Tie game between teams");
         for (t = 0; t < 4; t++)
             if (teams[t] == mostwins)
-                sprintf (summary, "%s %d ", summary, t + 1);
+                sprintf (summary + strlen (summary), " %d ", t + 1);
     } else {
         for (t = 0; t < 4; t++)
             if (teams[t] == mostwins) {
@@ -401,6 +411,8 @@ void game_eventloop (void) {
             else
                 delay = GAME_SPEED - delay;
             SDL_Delay (delay);
+        } else {
+            SDL_Delay (GAME_SPEED);
         }
     }
 }

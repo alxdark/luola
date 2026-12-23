@@ -54,12 +54,14 @@ void init_pilots (LDAT *playerfile) {
     int r, p;
     SDL_Surface *tmp;
     SDL_Rect rect, targrect;
+    Uint32 colorkey;
     /* Load pilot sprites */
     for (r = 0; r < 3; r++) {   /* Pilots have 3 frames */
         rect.y = 0;
         targrect.x = 0;
         targrect.y = 0;
         tmp = load_image_ldat (playerfile, 0, T_COLORKEY, "PILOT", r);
+        SDL_GetColorKey (tmp, &colorkey);
         for (p = 0; p < 4; p++) { /* There can be 4 pilots in the game */
             rect.w = tmp->w / 4;
             rect.h = tmp->h;
@@ -72,7 +74,7 @@ void init_pilots (LDAT *playerfile) {
                        tmp->format->BytesPerPixel);
             SDL_SetColorKey (pilot_sprite[p][r],
                              SDL_SRCCOLORKEY | SDL_RLEACCEL,
-                             tmp->format->colorkey);
+                             colorkey);
         }
         SDL_FreeSurface (tmp);
     }

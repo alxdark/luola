@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luola</title>
+<meta name="claude:search" content="Luola, a cave-flying arcade game for one to four players on a shared keyboard, running in the browser. Steer a small V-shaped ship through caverns and shoot down the others, in the tradition of V-Wing and Turboraketti. A pixel-art game screen above a keyboard reference.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--rock:#1c1512;--ledge:#30241d;--ink:#f1e6d8;--dim:#bda88f;--flame:#ff7a2f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--rock);color:var(--ink);font:16px/1.5 'Chakra Petch',system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:16px}
+#stage{position:relative;background:#000;aspect-ratio:4/3;max-height:calc(100vh - 32px);margin:auto}
+#stage canvas{display:block;width:100%!important;height:100%!important;object-fit:contain;image-rendering:pixelated;outline:0}
+#cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:16px;
+background:#0d0908 radial-gradient(circle at 50% 62%,#5b2f16 0,#24150e 34%,#0d0908 66%)}
+#cover[hidden]{display:none}
+#cover svg{width:min(150px,26vw)}
+h1{font-size:clamp(36px,8vw,64px);line-height:1;margin:0}
+p{margin:0}
+button{font:700 18px/1 "Chakra Petch",system-ui,sans-serif;min-height:48px;padding:0 28px;border:0;background:var(--flame);color:#1c1005;cursor:pointer}
+button:disabled{background:var(--ledge);color:var(--dim);cursor:default}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.keys{overflow-x:auto;margin-top:24px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--ledge)}
+thead th{color:var(--dim);font-weight:500}
+section{margin-top:24px;display:grid;gap:8px;max-width:70ch}
+footer{margin:24px 0;color:var(--dim);font-size:14px}
+a{color:var(--flame)}
+</style>
+</head>
+<body>
+<main>
+<div id="stage">
+<canvas id="canvas" width="640" height="480" tabindex="0" aria-label="Luola game screen"></canvas>
+<div id="cover">
+<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M22 42 30 58l8-16z" fill="#ff7a2f"/><path d="M26 42l4 9 4-9z" fill="#ffe2a0"/><path d="M30 4 52 46 30 36 8 46z" fill="#d9483b"/><path d="M30 4v32L8 46z" fill="#f0705c"/></svg>
+<h1>Luola</h1>
+<p id="status">Fly through the caves. Shoot everyone else.</p>
+<button id="play" disabled>Loading…</button>
+</div>
+</div>
+<div class="keys"><table>
+<thead><tr><th></th><th>Thrust</th><th>Turn</th><th>Down</th><th>Weapon 1</th><th>Weapon 2</th></tr></thead>
+<tbody>
+<tr><th>Player 1</th><td>W</td><td>A, D</td><td>S</td><td>Left Shift</td><td>Space</td></tr>
+<tr><th>Player 2</th><td>↑</td><td>←, →</td><td>↓</td><td>Right Shift</td><td>/</td></tr>
+<tr><th>Player 3</th><td>I</td><td>J, L</td><td>K</td><td>Y</td><td>H</td></tr>
+<tr><th>Player 4</th><td>Keypad 8</td><td>4, 6</td><td>5</td><td>1</td><td>2</td></tr>
+</tbody></table></div>
+<section>
+<p>In the menus, use the arrow keys and Enter; Esc goes back. A match needs at least two players; there are no computer opponents.</p>
+<p>Weapon 1 with Down ejects the pilot. On a base, hold Down and turn to change your special weapon.</p>
+<p>F1 shows the radar, F5 and F6 change the volume, Pause pauses, Alt+Enter goes full screen. Keys can be changed in the game's options, but avoid Ctrl: Ctrl+W closes the browser tab.</p>
+</section>
+<footer>Luola 1.3.2 © 2001–2006 Calle Laakkonen, free software under the GNU GPL, version 2 or later. Adapted for the web in 2026. <a href="https://github.com/alxdark/luola">Source code</a>, forked from <a href="https://github.com/callaa/luola">callaa/luola</a></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('canvas'), play = $('play'), cover = $('cover'), status = $('status');
+let running = false, over = false;
+
+const fail = message => {
+  running = false;
+  over = true;
+  cover.hidden = false;
+  status.textContent = message;
+  play.textContent = 'Restart';
+  play.disabled = false;
+};
+
+var Module = {
+  canvas,
+  onRuntimeInitialized() {
+    play.textContent = 'Play';
+    play.disabled = false;
+  },
+  onExit: () => fail('Thanks for playing.'),
+  onAbort: () => fail('The game stopped because of an error.'),
+  toggleFullscreen() {
+    const change = document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen();
+    change.catch(() => {});
+  },
+};
+
+play.addEventListener('click', () => {
+  if (over) return location.reload();
+  running = true;
+  cover.hidden = true;
+  canvas.focus();
+  Module.callMain([]);
+});
+$('stage').addEventListener('pointerdown', () => running && canvas.focus());
+addEventListener('beforeunload', e => running && e.preventDefault());
+</script>
+<script src="luola.js" onerror="fail('The game could not be loaded.')"></script>
+</body>
+</html>
