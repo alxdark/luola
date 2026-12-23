@@ -10,6 +10,8 @@ It was inspired by V-Wing, an old Finnish caveflying game.
  * https://github.com/callaa/luola2
  * https://calle-l.itch.io/luola2
 
+This fork adds a version that runs in the browser. See web/README.md.
+
 Installation
 --------------------------------------------------------------
 See INSTALL for generic installation instructions.

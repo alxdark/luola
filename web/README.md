@@ -10,8 +10,9 @@ With `emcc` on the PATH (built with Emscripten 7.0.5):
     make -C web -j4
     make -C web serve      # http://localhost:8080
 
-To host it, copy `index.html`, `luola.js` and `luola.wasm` from `web/build/` to
-any static web server. Levels, graphics and sounds are inside `luola.wasm`.
+To host it, run `make -C web site` and copy `web/dist/` to any static web
+server, at any path. Pushes are deployed to Cloudflare Pages by
+`.github/workflows/deploy.yml`. Levels, graphics and sounds are inside `luola.wasm`.
 
 ## How it works
 

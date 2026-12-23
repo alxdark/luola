@@ -32,6 +32,11 @@ $(OUT)/index.html: index.html
 serve: all
 	cd $(OUT) && python3 -m http.server 8080
 
+# The files to deploy
+site: all
+	rm -rf dist && mkdir dist
+	cp $(OUT)/index.html $(OUT)/luola.js $(OUT)/luola.wasm ../COPYING dist/
+
 clean:
-	rm -rf $(OUT)
-.PHONY: all serve clean
+	rm -rf $(OUT) dist
+.PHONY: all serve site clean
